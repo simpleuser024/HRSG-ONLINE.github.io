@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRSG | Online</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="asstes/site fav/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="asstes/site fav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="asstes/site fav/favicon-16x16.png">
+<link rel="manifest" href="asstes/site fav/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asstes/css/style.css">
+    <style>
+
+        :root {
+            --hrsg-primary: #0F4B70;
+            --hrsg-secondary: #0286C2;
+            --hrsg-accent: #F2F5F1;
+            --hrsg-light: #F8F7F3;
+            --hrsg-white: #FFFFFF;
+            --hrsg-black: #000000;
+            --hrsg-gray-light: #F1F5F9;
+            --hrsg-gray-medium: #b1bed1;
+            --hrsg-gray-dark: #334155;
+            --hrsg-success: #10B981;
+            --hrsg-border: #E2E8F0;
+            --hrsg-overlay: rgba(15, 75, 112, 0.85);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .fade-in-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--hrsg-gray-dark);
+            background-color: var(--hrsg-white);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--hrsg-secondary);
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--hrsg-gray-medium);
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover:after {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--hrsg-secondary);
+            color: var(--hrsg-white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--hrsg-primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--hrsg-white);
+            border: 2px solid var(--hrsg-border);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--hrsg-primary);
+            color: var(--hrsg-white);
+            transform: translateY(-3px);
+            border: 2px solid var(--hrsg-primary);
+        }
+        
+        .btn-accent {
+            background-color: var(--hrsg-accent);
+            color: var(--hrsg-primary);
+        }
+        
+        .btn-accent:hover {
+            background-color: var(--hrsg-primary);
+            color: var(--hrsg-white);
+            transform: translateY(-3px);
+        }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 75, 112, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .header.scrolled {
+            padding: 12px 0;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-img-container {
+            width: 180px;
+            height: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+        
+        .logo-img-white {
+            opacity: 1;
+        }
+        
+        .logo-img-colored {
+            opacity: 0;
+        }
+        
+        .logo:hover .logo-img-white {
+            opacity: 0;
+        }
+        
+        .logo:hover .logo-img-colored {
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            color: var(--hrsg-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--hrsg-secondary);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover:before,
+        .nav-link.active:before {
+            width: 100%;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--hrsg-white);
+        }
+        
+        .header-cta {
+            background-color: var(--hrsg-white);
+            color: var(--hrsg-primary);
+            padding: 12px 28px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .header-cta:hover {
+            background-color: var(--hrsg-secondary);
+            color: var(--hrsg-white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 134, 194, 0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--hrsg-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: var(--hrsg-primary);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+        
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-menu-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .mobile-menu-link {
+            color: var(--hrsg-white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: block;
+        }
+        
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 180px;
+            background: linear-gradient(rgba(15, 75, 112, 0.9), rgba(15, 75, 112, 0.8)), url('asstes/imgs/1-scaled.png');
+            background-size: cover;
+            background-position: center 30%;
+            color: var(--hrsg-white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--hrsg-accent);
+            color: var(--hrsg-primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 24px;
+            color: var(--hrsg-white);
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .our-solutions {
+            background-color: var(--hrsg-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+        }
+        
+        .solutions-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .solution-card {
+            background: var(--hrsg-white);
+            border-radius: var(--radius);
+            padding: 40px 35px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--hrsg-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .solution-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--hrsg-primary), var(--hrsg-secondary));
+            transition: var(--transition);
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        
+        .solution-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(15, 75, 112, 0.1), rgba(2, 134, 194, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: var(--transition);
+        }
+        
+        .solution-card:hover .solution-icon-wrapper {
+            background: linear-gradient(135deg, var(--hrsg-primary), var(--hrsg-secondary));
+        }
+        
+        .solution-icon {
+            font-size: 32px;
+            color: var(--hrsg-primary);
+            transition: var(--transition);
+        }
+        
+        .solution-card:hover .solution-icon {
+            color: var(--hrsg-white);
+            transform: scale(1.1);
+        }
+        
+        .solution-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--hrsg-primary);
+        }
+        
+        .solution-card p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .solution-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--hrsg-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .solution-link:hover {
+            gap: 12px;
+            color: var(--hrsg-primary);
+        }
+        
+        .what-we-do-cards {
+            background-color: var(--hrsg-white);
+        }
+        
+        .what-we-do-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .what-we-do-card {
+            background: var(--hrsg-white);
+            border-radius: var(--radius);
+            padding: 40px 35px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--hrsg-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .what-we-do-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--hrsg-primary), var(--hrsg-secondary));
+            transition: var(--transition);
+        }
+        
+        .what-we-do-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        
+        .what-we-do-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(15, 75, 112, 0.1), rgba(2, 134, 194, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+        
+        .what-we-do-card:hover .what-we-do-icon {
+            background: linear-gradient(135deg, var(--hrsg-primary), var(--hrsg-secondary));
+        }
+        
+        .what-we-do-icon i {
+            font-size: 26px;
+            color: var(--hrsg-primary);
+            transition: var(--transition);
+        }
+        
+        .what-we-do-card:hover .what-we-do-icon i {
+            color: var(--hrsg-white);
+            transform: scale(1.1);
+        }
+        
+        .what-we-do-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--hrsg-primary);
+            line-height: 1.3;
+        }
+        
+        .what-we-do-card p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            color: var(--hrsg-gray-medium);
+            line-height: 1.6;
+        }
+        
+        .what-we-do-links {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stats {
+            background: linear-gradient(rgba(15, 75, 112, 0.95), rgba(15, 75, 112, 0.85)), url('asstes/imgs/businessman-big-office-scaled.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--hrsg-white);
+            text-align: center;
+        }
+        
+        .stats h2 {
+            color: var(--hrsg-white);
+        }
+        
+        .stats h2:after {
+            background-color: var(--hrsg-accent);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 40px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--hrsg-secondary);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--hrsg-accent);
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .values {
+            background-color: var(--hrsg-white);
+            position: relative;
+        }
+        
+        .values-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        
+        .values-content {
+            padding-right: 40px;
+        }
+        
+        .values-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 600px;
+        }
+        
+        .values-image-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(var(--hrsg-overlay), var(--hrsg-overlay)), url('asstes/imgs/img_3.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .values-list {
+            margin-top: 40px;
+        }
+        
+        .value-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--hrsg-border);
+            transition: var(--transition);
+        }
+        
+        .value-item:last-child {
+            border-bottom: none;
+        }
+        
+        .value-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .value-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--hrsg-primary), var(--hrsg-secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--hrsg-white);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .value-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--hrsg-primary);
+        }
+        
+        .image-slider-section {
+            background-color: var(--hrsg-light);
+            padding: 100px 0;
+        }
+        
+        .image-slider-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-slider {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slider-slide {
+            min-width: 50%;
+            height: 400px;
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 0 10px;
+        }
+        
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .slider-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, var(--hrsg-overlay));
+            color: var(--hrsg-white);
+            padding: 40px 30px 30px;
+        }
+        
+        .slider-content h3 {
+            font-size: 1.8rem;
+            color: var(--hrsg-white);
+            margin-bottom: 15px;
+        }
+        
+        .slider-content p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0;
+            max-width: 600px;
+        }
+        
+        .image-slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .slider-dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--hrsg-gray-light);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background: var(--hrsg-secondary);
+            transform: scale(1.2);
+        }
+        
+        .slider-nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--hrsg-white);
+            border: 2px solid var(--hrsg-primary);
+            color: var(--hrsg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .slider-nav-btn:hover {
+            background: var(--hrsg-primary);
+            color: var(--hrsg-white);
+            transform: scale(1.1);
+        }
+        
+        .slider-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .find-solution-section {
+            background-color: var(--hrsg-white);
+        }
+        
+        .solution-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--hrsg-border);
+        }
+        
+        .solution-tab {
+            padding: 20px 40px;
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--hrsg-gray-medium);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .solution-tab.active {
+            color: var(--hrsg-primary);
+        }
+        
+        .solution-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--hrsg-secondary);
+        }
+        
+        .solution-tab-content {
+            display: none;
+        }
+        
+        .solution-tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .tab-image {
+            background:  url('asstes/imgs/img_5-01.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius);
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            color: var(--hrsg-white);
+        }
+        
+        .tab-image2 {
+            background:  url('asstes/imgs/pexels-pavel-danilyuk-5520284-.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius);
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            color: var(--hrsg-white);
+        }
+        
+        .tab-content {
+            padding-right: 40px;
+        }
+        
+        .tab-content h3 {
+            color: var(--hrsg-primary);
+            margin-bottom: 20px;
+        }
+        
+        .tab-features {
+            margin: 30px 0;
+        }
+        
+        .tab-feature {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .tab-feature i {
+            color: var(--hrsg-secondary);
+            font-size: 18px;
+            margin-top: 3px;
+        }
+        
+        .contact {
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('asstes/imgs/engagment-scaled.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: var(--hrsg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .contact-info {
+            padding: 60px;
+            background: linear-gradient(135deg, var(--hrsg-primary), var(--hrsg-secondary));
+            color: var(--hrsg-white);
+        }
+        
+        .contact-info h2 {
+            color: var(--hrsg-white);
+        }
+        
+        .contact-info h2:after {
+            background-color: var(--hrsg-accent);
+        }
+        
+        .contact-details {
+            margin-top: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-form {
+            padding: 60px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--hrsg-primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--hrsg-border);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--hrsg-white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--hrsg-secondary);
+            box-shadow: 0 0 0 3px rgba(2, 134, 194, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-submit {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.1rem;
+        }
+        
+        .form-message {
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .form-message.success {
+            background-color: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+            display: block;
+        }
+        
+        .form-message.error {
+            background-color: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+            display: block;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--hrsg-primary), #083C5D);
+            color: var(--hrsg-white);
+            padding: 80px 0 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h4 {
+            color: var(--hrsg-white);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .footer-column h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--hrsg-secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--hrsg-accent);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--hrsg-white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--hrsg-secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-links,
+            .header-cta {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .values-container,
+            .contact-container,
+            .tab-content-inner {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-content {
+                padding-right: 0;
+            }
+            
+            .values-image {
+                height: 400px;
+                order: -1;
+            }
+            
+            .contact-info,
+            .contact-form {
+                padding: 40px;
+            }
+            
+            .tab-content {
+                padding-right: 0;
+            }
+            
+            .tab-image {
+                height: 300px;
+            }
+            
+            .slider-slide {
+                height: 350px;
+                min-width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 0;
+            }
+            
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding-top: 150px;
+                padding-bottom: 150px;
+            }
+            
+            .solutions-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons,
+            .solution-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .logo-img-container {
+                width: 150px;
+            }
+            
+            .solution-tabs {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .solution-tab {
+                padding: 15px;
+                text-align: center;
+            }
+            
+            .slider-slide {
+                height: 300px;
+            }
+            
+            .slider-content {
+                padding: 30px 20px 20px;
+            }
+            
+            .slider-content h3 {
+                font-size: 1.5rem;
+            }
+            
+            .what-we-do-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.8rem;
+            }
+            
+            .logo-img-container {
+                width: 130px;
+            }
+            
+            .solution-card {
+                padding: 30px 25px;
+            }
+            
+            .slider-slide {
+                height: 250px;
+            }
+            
+            .slider-content {
+                padding: 20px 15px 15px;
+            }
+            
+            .slider-content h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-img-container">
+                    <img src="asstes/imgs/hrsg_logo_white.png" alt="HRSG Logo White" class="logo-img logo-img-white">
+                    <img src="asstes/imgs/hrsg_logo.png" alt="HRSG Logo Colored" class="logo-img logo-img-colored">
+                </div>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                    <li><a href="#stats" class="nav-link">Impact</a></li>
+                    <li><a href="#values" class="nav-link">Values</a></li>
+                    <li><a href="#image-slider" class="nav-link">Our Work</a></li>
+                    <li><a href="#find-solution" class="nav-link">Find Solution</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="#contact" class="header-cta">
+                    <i class="fas fa-paper-plane"></i> Get in Touch
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="mobile-menu-links">
+                <li><a href="#home" class="mobile-menu-link">Home</a></li>
+                <li><a href="#solutions" class="mobile-menu-link">Solutions</a></li>
+                <li><a href="#stats" class="mobile-menu-link">Impact</a></li>
+                <li><a href="#values" class="mobile-menu-link">Values</a></li>
+                <li><a href="#image-slider" class="mobile-menu-link">Our Work</a></li>
+                <li><a href="#find-solution" class="mobile-menu-link">Find Solution</a></li>
+                <li><a href="#contact" class="mobile-menu-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="hero-badge">Strategic HR Solutions</span>
+                <h1>Harnessing Human Potential for Organizational Excellence</h1>
+                <p>We design tailored workforce solutions that ensure compliance and enable scalable growth.</p>
+                <div class="hero-buttons">
+                    <a href="#solutions" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Explore Solutions
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-calendar-alt"></i> Schedule Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="our-solutions" id="solutions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-center">Our Solutions</h2>
+                <p class="text-center">Comprehensive HR and workforce solutions designed to transform your organization's human capital into competitive advantage.</p>
+            </div>
+            
+            <div class="what-we-do-cards">
+                <div class="section-header">
+                    <h3 style="text-align: center; margin-bottom: 50px; color: var(--hrsg-primary);">What We Do?</h3>
+                </div>
+                
+                <div class="what-we-do-grid">
+                    <div class="what-we-do-card fade-in">
+                        <div class="what-we-do-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Outsourcing</h4>
+                        <p>Tailored workforce solutions and HR deployment models that ensure compliance, manage hire-to-retire lifecycles, and enable scalable growth.</p>
+                        <div class="what-we-do-links">
+                            <img src="asstes/imgs/hand-300x300.png" alt="" width="50px" height="auto">
+                            <a href="#" class="solution-link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                                 
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="what-we-do-card fade-in">
+                        <div class="what-we-do-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Managed Solutions</h4>
+                        <p>Maintains non-core, yet critical operations seamlessly for organizations ensuring efficiency, safety, and resilience.</p>
+                        <div class="what-we-do-links">
+                             <img src="asstes/imgs/helmet-300x300.png" alt="" width="50px" height="auto">
+                            <a href="#" class="solution-link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="what-we-do-card fade-in">
+                        <div class="what-we-do-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Leadership & Governance</h4>
+                        <p>Empowering organizations to build transformative leadership and strengthen governance for sustained performance.</p>
+                        <div class="what-we-do-links">
+                             <img src="asstes/imgs/Leadership-Assessment-300x300.png" alt="" width="50px" height="auto">
+                            <a href="#" class="solution-link">
+                                
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="what-we-do-card fade-in">
+                        <div class="what-we-do-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Consulting</h4>
+                        <p>Turning complexity into clarity by aligning people, leadership, and strategy to drive measurable performance.</p>
+                        <div class="what-we-do-links">
+                             <img src="asstes/imgs/recruitment-300x300.png" alt="" width="50px" height="auto">
+                            <a href="#" class="solution-link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="what-we-do-card fade-in">
+                        <div class="what-we-do-icon">
+                            
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h4>Digital Infrastructure</h4>
+                        <p>Managing and delivering integrated digital infrastructure and systems that eliminate technical barriers, ensuring organizations innovate with confidence.</p>
+                        <div class="what-we-do-links">
+                             <img src="asstes/imgs/profit-300x300.png" alt="" width="50px" height="auto">
+                            <a href="#" class="solution-link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="what-we-do-card fade-in">
+                        <div class="what-we-do-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Digital Platforms</h4>
+                        <p>Targeted digital platforms that streamline HR workflows, power data-driven decisions, and transform processes into seamless and scalable experiences.</p>
+                        <div class="what-we-do-links">
+                           
+                              <img src="asstes/imgs/it-processing-300x300.png" alt="" width="50px" height="auto"> <a href="#" class="solution-link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#" class="solution-link" style="margin-left: 20px;">
+                                View Insights <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-center">Our Impact in Numbers</h2>
+                <p class="text-center">Three decades of excellence in business transformation across global markets.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-number" id="stat1">65,000+</div>
+                    <div class="stat-label">Professionals Deployed</div>
+                </div>
+                
+                <div class="stat-card fade-in">
+                    <div class="stat-number" id="stat2">800+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                
+                <div class="stat-card fade-in">
+                    <div class="stat-number" id="stat3">500+</div>
+                    <div class="stat-label">Clients Partnered</div>
+                </div>
+                
+                <div class="stat-card fade-in">
+                    <div class="stat-number" id="stat4">30+</div>
+                    <div class="stat-label">Years of Legacy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values" id="values">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-center">Our Guiding Principles</h2>
+                <p class="text-center">Our values are the compass that keeps us true in every decision and interaction.</p>
+            </div>
+            
+            <div class="values-container">
+                <div class="values-content">
+                    <p>We have stood at the frontlines of business transformation. From Karachi to New Jersey, from Dubai to Riyadh, we have helped our clients harness people, technology, and resilience to build a stronger, more sustainable future.</p>
+                    <p>With courage and foresight, we embrace change, knowing that agility is the path to endurance. We measure success not in numbers alone, but in the lives uplifted, the leaders shaped, and the futures built together.</p>
+                    
+                    <div class="values-list">
+                        <div class="value-item fade-in">
+                            <div class="value-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Respect</h4>
+                                <p>We show respect through our words and actions in every interaction.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="value-item fade-in">
+                            <div class="value-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Integrity</h4>
+                                <p>We do what is right, maintaining ethical standards in all engagements.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="value-item fade-in">
+                            <div class="value-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Sustainability</h4>
+                                <p>We minimize environmental impact while maximizing social responsibility.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="value-item fade-in">
+                            <div class="value-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Entrepreneurship</h4>
+                                <p>We are driven to create consistent value through innovation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="values-image fade-in">
+                    <div class="values-image-bg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-slider-section" id="image-slider">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-center">Our Work in Action</h2>
+                <p class="text-center">See how we've helped organizations transform their workforce and achieve excellence.</p>
+            </div>
+            
+            <div class="image-slider-container">
+                <div class="image-slider" id="imageSlider">
+                    <div class="slider-slide">
+                        <img src="asstes/imgs/slide1.jpg" alt="HR Transformation" class="slider-image">
+                        <div class="slider-content">
+                            <h3>Global HR Transformation</h3>
+                            <p>Implemented enterprise-wide HR solutions for a multinational corporation, resulting in 40% increased efficiency and 25% cost reduction.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-slide">
+                        <img src="asstes/imgs/slide2.jpg" alt="Leadership Development" class="slider-image">
+                        <div class="slider-content">
+                            <h3>Leadership Development Program</h3>
+                            <p>Designed and delivered leadership training for 500+ managers across 12 countries, improving team performance by 35%.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-slide">
+                        <img src="asstes/imgs/slide3.jpg" alt="Digital Transformation" class="slider-image">
+                        <div class="slider-content">
+                            <h3>Digital Workforce Transformation</h3>
+                            <p>Led digital transformation initiative integrating AI and automation into workforce management, increasing productivity by 50%.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-slide">
+                        <img src="asstes/imgs/slide4.jpg" alt="Compliance Management" class="slider-image">
+                        <div class="slider-content">
+                            <h3>Global Compliance Management</h3>
+                            <p>Restructured compliance frameworks across 8 countries, reducing regulatory risks by 60% and ensuring seamless operations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-slide">
+                        <img src="asstes/imgs/slide5.png" alt="Talent Acquisition" class="slider-image">
+                        <div class="slider-content">
+                            <h3>Strategic Talent Acquisition</h3>
+                            <p>Developed and implemented talent acquisition strategies resulting in 45% reduction in time-to-hire and 30% improvement in retention.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-slide">
+                        <img src="asstes/imgs/slide6.jpg" alt="Workforce Optimization" class="slider-image">
+                        <div class="slider-content">
+                            <h3>Workforce Optimization Strategy</h3>
+                            <p>Optimized workforce deployment for manufacturing conglomerate, achieving 20% cost savings and 15% productivity increase.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-slider-controls">
+                    <button class="slider-nav-btn" id="prevSlideBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="slider-dots" id="sliderDots">
+                    </div>
+                    
+                    <button class="slider-nav-btn" id="nextSlideBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="find-solution-section" id="find-solution">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-center">Find the Right Solution</h2>
+                <p class="text-center">We design our solutions with a single aim: maximizing both structural efficiency and people potential.</p>
+            </div>
+            
+            <div class="solution-tabs">
+                <button class="solution-tab active" data-tab="employer">For Employers</button>
+                <button class="solution-tab" data-tab="jobseeker">For Job Seekers</button>
+            </div>
+            
+            <div class="solution-tab-content active" id="employer-tab">
+                <div class="tab-content-inner">
+                    <div class="tab-image fade-in">
+                        <div>
+                            <h3 style="color: var(--hrsg-white);">Empower Your Workforce</h3>
+                            <p style="color: rgba(255,255,255,0.9);">Strategic HR solutions for organizational growth</p>
+                        </div>
+                    </div>
+                    <div class="tab-content">
+                        <h3>Comprehensive Workforce Solutions</h3>
+                        <p>Transform your human capital into a strategic advantage with our comprehensive HR solutions designed for modern enterprises.</p>
+                        
+                        <div class="tab-features">
+                            <div class="tab-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Talent Acquisition & Deployment</h4>
+                                    <p>End-to-end recruitment and deployment solutions</p>
+                                </div>
+                            </div>
+                            <div class="tab-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Compliance Management</h4>
+                                    <p>Ensure regulatory compliance across all operations</p>
+                                </div>
+                            </div>
+                            <div class="tab-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Performance Optimization</h4>
+                                    <p>Drive productivity through strategic HR initiatives</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-briefcase"></i> Employer Solutions
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="solution-tab-content" id="jobseeker-tab">
+                <div class="tab-content-inner">
+                    <div class="tab-image2 fade-in">
+                        <div>
+                            <h3 style="color: var(--hrsg-white);">Find Your Dream Job</h3>
+                            <p style="color: rgba(255,255,255,0.9);">Career opportunities across industries</p>
+                        </div>
+                    </div>
+                    <div class="tab-content">
+                        <h3>Career Development & Placement</h3>
+                        <p>Access exclusive job opportunities and career development resources through our extensive network of partner organizations.</p>
+                        
+                        <div class="tab-features">
+                            <div class="tab-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Job Placement Services</h4>
+                                    <p>Connect with top employers across industries</p>
+                                </div>
+                            </div>
+                            <div class="tab-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Career Counseling</h4>
+                                    <p>Professional guidance for career advancement</p>
+                                </div>
+                            </div>
+                            <div class="tab-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Skill Development</h4>
+                                    <p>Training programs for professional growth</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-user-tie"></i> Job Seeker Portal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-center">Ready to Transform Your Workforce?</h2>
+                <p class="text-center">Get in touch with our experts to discuss tailored solutions for your organization.</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    <p>Our team is ready to help you navigate the complexities of modern workforce management and HR transformation.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Global Headquarters</h4>
+                                <p>Karachi, Pakistan | Dubai, UAE | New Jersey, USA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+92 21 111-HRSG-00 | +1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@hrsgonline.com | solutions@hrsgonline.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM (GMT+5)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div id="formMessage" class="form-message"></div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company">Company Name *</label>
+                            <input type="text" id="company" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service of Interest</label>
+                            <select id="service" class="form-control">
+                                <option value="">Select a service</option>
+                                <option value="hr-deployment">HR Deployment</option>
+                                <option value="managed-solutions">Managed Solutions</option>
+                                <option value="leadership">Leadership & Governance</option>
+                                <option value="digital">Digital Infrastructure</option>
+                                <option value="consulting">Strategic Consulting</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary form-submit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>HRSG Online</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 20px; line-height: 1.6;">
+                        Harnessing human potential through strategic HR solutions and workforce deployment across the globe. Transforming organizations through people, process, and technology.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Solutions</h4>
+                    <ul class="footer-links">
+                        <li><a href="#solutions">HR Deployment</a></li>
+                        <li><a href="#solutions">Managed Solutions</a></li>
+                        <li><a href="#solutions">Leadership & Governance</a></li>
+                        <li><a href="#find-solution">For Employers</a></li>
+                        <li><a href="#find-solution">For Job Seekers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">About Us</a></li>
+                        <li><a href="#stats">Our Impact</a></li>
+                        <li><a href="#values">Our Values</a></li>
+                        <li><a href="#image-slider">Our Work</a></li>
+                        <li><a href="#contact">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Whitepapers</a></li>
+                        <li><a href="#">Industry Insights</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> HRSG Online. All rights reserved. | From Karachi to New Jersey, from Dubai to Riyadh - Serving clients globally.</p>
+                <p style="margin-top: 10px; color: rgba(255,255,255,0.5);">Let us help you create a more efficient and effective organization</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const isActive = mobileMenu.classList.contains('active');
+            mobileMenuBtn.innerHTML = isActive ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        const imageSlider = document.getElementById('imageSlider');
+        const prevSlideBtn = document.getElementById('prevSlideBtn');
+        const nextSlideBtn = document.getElementById('nextSlideBtn');
+        const sliderDots = document.getElementById('sliderDots');
+        
+        let currentSlide = 0;
+        const totalSlides = 6;
+        let autoSlideInterval;
+        
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'slider-dot';
+            dot.dataset.index = i;
+            if (i === 0) dot.classList.add('active');
+            
+            dot.addEventListener('click', () => {
+                goToSlide(i);
+            });
+            
+            sliderDots.appendChild(dot);
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            imageSlider.style.transform = `translateX(-${currentSlide * 50}%)`;
+            
+            document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            prevSlideBtn.disabled = currentSlide === 0;
+            nextSlideBtn.disabled = currentSlide === totalSlides - 2;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 2) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+        
+        nextSlideBtn.addEventListener('click', nextSlide);
+        prevSlideBtn.addEventListener('click', prevSlide);
+        
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+        
+        startAutoSlide();
+        
+        imageSlider.addEventListener('mouseenter', stopAutoSlide);
+        imageSlider.addEventListener('mouseleave', startAutoSlide);
+        
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        imageSlider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            stopAutoSlide();
+        });
+        
+        imageSlider.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+            setTimeout(startAutoSlide, 3000);
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            
+            if (touchStartX - touchEndX > swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                prevSlide();
+            }
+        }
+        
+        const solutionTabs = document.querySelectorAll('.solution-tab');
+        const tabContents = document.querySelectorAll('.solution-tab-content');
+        
+        solutionTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                solutionTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value;
+            const message = document.getElementById('message').value;
+            
+            if (!firstName || !lastName || !email || !company || !message) {
+                formMessage.textContent = 'Please fill in all required fields.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+            
+            formMessage.textContent = 'Thank you for your message! We will contact you shortly.';
+            formMessage.className = 'form-message success';
+            
+            setTimeout(() => {
+                contactForm.reset();
+                formMessage.style.display = 'none';
+            }, 3000);
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const stats = [
+                { id: 'stat1', target: 65000, duration: 2000 },
+                { id: 'stat2', target: 800, duration: 1500 },
+                { id: 'stat3', target: 500, duration: 1500 },
+                { id: 'stat4', target: 30, duration: 1000 }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                if (element) {
+                    let current = 0;
+                    const increment = stat.target / (stat.duration / 16);
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < stat.target) {
+                            element.textContent = Math.floor(current).toLocaleString() + '+';
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            element.textContent = stat.target.toLocaleString() + '+';
+                        }
+                    };
+                    
+                    const statObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                updateCounter();
+                                statObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.5 });
+                    
+                    statObserver.observe(element);
+                }
+            });
+        });
+    </script>
+    <script src="asstes/js/main.js"></script>
+</body>
+</html>
